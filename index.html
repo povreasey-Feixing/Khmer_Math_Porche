@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>គណិតវិទ្យារីករាយ - ថ្នាក់ទី ១ ដល់ ទី ៦</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Kantumruy Pro, Battambang & Moul for clear, kid-friendly Khmer typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Kantumruy+Pro:wght@400;600;700&family=Moul&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Kantumruy Pro', 'Battambang', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 50%, #fce7f3 100%);
+            min-height: 100vh;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-moul {
+            font-family: 'Moul', serif;
+        }
+
+        /* 3D Playful Button Style */
+        .btn-kid {
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.15);
+        }
+        .btn-kid:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
+        }
+
+        /* Specific color shadows for buttons */
+        .btn-blue { box-shadow: 0 6px 0 #1d4ed8; }
+        .btn-blue:active { box-shadow: 0 2px 0 #1d4ed8; }
+
+        .btn-green { box-shadow: 0 6px 0 #15803d; }
+        .btn-green:active { box-shadow: 0 2px 0 #15803d; }
+
+        .btn-orange { box-shadow: 0 6px 0 #c2410c; }
+        .btn-orange:active { box-shadow: 0 2px 0 #c2410c; }
+
+        .btn-purple { box-shadow: 0 6px 0 #6d28d9; }
+        .btn-purple:active { box-shadow: 0 2px 0 #6d28d9; }
+
+        .btn-pink { box-shadow: 0 6px 0 #be185d; }
+        .btn-pink:active { box-shadow: 0 2px 0 #be185d; }
+
+        .btn-teal { box-shadow: 0 6px 0 #0f766e; }
+        .btn-teal:active { box-shadow: 0 2px 0 #0f766e; }
+
+        .btn-indigo { box-shadow: 0 6px 0 #4338ca; }
+        .btn-indigo:active { box-shadow: 0 2px 0 #4338ca; }
+
+        /* Animations */
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.08); opacity: 1; }
+            70% { transform: scale(0.95); }
+            100% { transform: scale(1); }
+        }
+        .animate-bounce-in {
+            animation: bounceIn 0.4s ease-out forwards;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Confetti Canvas */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+    </style>
+</head>
+<body class="text-slate-800 flex flex-col justify-between">
+
+    <!-- Confetti Canvas for Celebration -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Top Navigation / Status Bar -->
+    <header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-30 border-b-4 border-sky-200">
+        <div class="max-w-4xl mx-auto px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <!-- App Logo & Title -->
+            <div class="flex items-center gap-2 cursor-pointer" onclick="goHome()">
+                <div class="w-10 h-10 bg-yellow-400 rounded-2xl flex items-center justify-center text-2xl shadow-sm border-2 border-yellow-500 animate-float">
+                    🦉
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-moul text-sky-700 leading-tight">គណិតវិទ្យារីករាយ</h1>
+                    <p class="text-xs text-slate-500 font-semibold">ថ្នាក់ទី ១ ដល់ ថ្នាក់ទី ៦</p>
+                </div>
+            </div>
+
+            <!-- Stats & Controls -->
+            <div class="flex items-center gap-1.5 sm:gap-2.5">
+                <!-- Numeral Toggle (Khmer ១២៣ vs Arabic 123) -->
+                <button id="numeral-btn" onclick="toggleNumerals()" class="bg-sky-100 hover:bg-sky-200 border-2 border-sky-300 px-2.5 py-1 rounded-xl font-bold text-sky-800 text-xs sm:text-sm transition" title="ប្តូរលេខខ្មែរ / លេខអារ៉ាប់">
+                    ១២៣ ⇄ 123
+                </button>
+
+                <!-- Streak Counter -->
+                <div class="bg-orange-100 border-2 border-orange-300 px-2.5 py-1 rounded-full flex items-center gap-1" title="ឆ្លើយត្រូវជាប់ៗគ្នា">
+                    <span class="text-base sm:text-lg">🔥</span>
+                    <span id="streak-count" class="font-bold text-orange-700 text-xs sm:text-base">០</span>
+                </div>
+
+                <!-- Star Counter -->
+                <div class="bg-yellow-100 border-2 border-yellow-400 px-2.5 py-1 rounded-full flex items-center gap-1" title="ផ្កាយសរុប">
+                    <span class="text-base sm:text-lg">⭐</span>
+                    <span id="star-count" class="font-bold text-yellow-800 text-xs sm:text-base">០</span>
+                </div>
+
+                <!-- Trophy / Stickers Button -->
+                <button onclick="openStickersModal()" class="btn-kid bg-purple-500 hover:bg-purple-600 text-white px-2.5 sm:px-3 py-1.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-1 border-2 border-purple-700">
+                    <span>🏆</span>
+                    <span class="hidden sm:inline">រង្វាន់</span>
+                </button>
+
+                <!-- Sound Toggle Button -->
+                <button id="sound-btn" onclick="toggleSound()" class="bg-slate-100 hover:bg-slate-200 border-2 border-slate-300 w-9 h-9 rounded-2xl flex items-center justify-center text-lg transition" title="បិទ/បើកសំឡេង">
+                    🔊
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-3 py-5 flex flex-col justify-center">
+
+        <!-- VIEW 1: HOME / MENU SELECTION -->
+        <section id="home-view" class="space-y-5 animate-bounce-in">
+            
+            <!-- Welcome Banner -->
+            <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-md border-4 border-sky-200 text-center relative overflow-hidden">
+                <div class="text-3xl sm:text-4xl mb-1.5">🎒📚✨</div>
+                <h2 class="text-xl sm:text-2xl font-moul text-sky-800 mb-1">សួស្តីសិស្សានុសិស្សឆ្លាតវៃ!</h2>
+                <p class="text-slate-600 text-sm sm:text-base">ជ្រើសរើសកម្រិតថ្នាក់ (ពីថ្នាក់ទី ១ ដល់ ទី ៦) និងមេរៀនគណិតវិទ្យាដើម្បីហាត់រៀន</p>
+            </div>
+
+            <!-- Step 1: Grade Selector (Grades 1 to 6) -->
+            <div class="bg-white/90 rounded-3xl p-4 sm:p-5 shadow-md border-4 border-amber-200">
+                <h3 class="text-base sm:text-lg font-bold text-amber-800 mb-3 flex items-center gap-2">
+                    <span class="bg-amber-400 text-white w-7 h-7 rounded-full inline-flex items-center justify-center text-sm">១</span>
+                    ជ្រើសរើសកម្រិតថ្នាក់ (ថ្នាក់ទី ១ ដល់ ទី ៦)៖
+                </h3>
+                <div id="grade-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <!-- Grade buttons dynamically rendered for clean active state management -->
+                </div>
+            </div>
+
+            <!-- Step 2: Operation Selector -->
+            <div class="bg-white/90 rounded-3xl p-4 sm:p-5 shadow-md border-4 border-emerald-200">
+                <h3 class="text-base sm:text-lg font-bold text-emerald-800 mb-3 flex items-center gap-2">
+                    <span class="bg-emerald-500 text-white w-7 h-7 rounded-full inline-flex items-center justify-center text-sm">២</span>
+                    ជ្រើសរើសមេរៀនគណិតវិទ្យា៖
+                </h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+                    <!-- Addition -->
+                    <button onclick="startGame('add')" class="btn-kid btn-green bg-emerald-500 hover:bg-emerald-600 text-white border-4 border-emerald-700 rounded-3xl p-3.5 sm:p-4 flex flex-col items-center justify-center gap-1.5">
+                        <span class="text-3xl sm:text-4xl font-bold bg-white/20 w-14 h-14 rounded-2xl flex items-center justify-center">➕</span>
+                        <span class="text-base sm:text-lg font-bold">បូកលេខ</span>
+                    </button>
+
+                    <!-- Subtraction -->
+                    <button onclick="startGame('sub')" class="btn-kid btn-orange bg-orange-500 hover:bg-orange-600 text-white border-4 border-orange-700 rounded-3xl p-3.5 sm:p-4 flex flex-col items-center justify-center gap-1.5">
+                        <span class="text-3xl sm:text-4xl font-bold bg-white/20 w-14 h-14 rounded-2xl flex items-center justify-center">➖</span>
+                        <span class="text-base sm:text-lg font-bold">ដកលេខ</span>
+                    </button>
+
+                    <!-- Multiplication -->
+                    <button onclick="startGame('mul')" class="btn-kid btn-blue bg-blue-500 hover:bg-blue-600 text-white border-4 border-blue-700 rounded-3xl p-3.5 sm:p-4 flex flex-col items-center justify-center gap-1.5">
+                        <span class="text-3xl sm:text-4xl font-bold bg-white/20 w-14 h-14 rounded-2xl flex items-center justify-center">✖️</span>
+                        <span class="text-base sm:text-lg font-bold">គុណលេខ</span>
+                    </button>
+
+                    <!-- Division -->
+                    <button onclick="startGame('div')" class="btn-kid btn-purple bg-purple-500 hover:bg-purple-600 text-white border-4 border-purple-700 rounded-3xl p-3.5 sm:p-4 flex flex-col items-center justify-center gap-1.5">
+                        <span class="text-3xl sm:text-4xl font-bold bg-white/20 w-14 h-14 rounded-2xl flex items-center justify-center">➗</span>
+                        <span class="text-base sm:text-lg font-bold">ចែកលេខ</span>
+                    </button>
+
+                    <!-- Mixed Practice -->
+                    <button onclick="startGame('mix')" class="btn-kid btn-pink bg-pink-500 hover:bg-pink-600 text-white border-4 border-pink-700 rounded-3xl p-3.5 sm:p-4 col-span-2 sm:col-span-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+                        <span class="text-3xl sm:text-4xl bg-white/20 w-14 h-14 rounded-2xl flex items-center justify-center">🎲</span>
+                        <div class="text-center sm:text-left">
+                            <div class="text-base sm:text-lg font-bold">លំហាត់ចម្រុះ</div>
+                            <div class="text-xs sm:text-sm text-pink-100">បូក ដក គុណ ចែក និងប្រមាណវិធីចម្រុះ</div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: PRACTICE / GAMEPLAY VIEW -->
+        <section id="game-view" class="hidden space-y-4">
+            
+            <!-- Top Bar inside Game -->
+            <div class="bg-white/95 p-3 rounded-2xl shadow-sm border-2 border-sky-200 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <button onclick="goHome()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3 py-1.5 rounded-xl border-2 border-slate-300 flex items-center gap-1.5 text-xs sm:text-sm transition">
+                        <span>🏠</span> ទំព័រដើម
+                    </button>
+
+                    <div class="flex items-center gap-1.5 sm:gap-2">
+                        <span id="current-grade-badge" class="bg-sky-100 text-sky-800 border border-sky-300 px-2.5 py-1 rounded-full text-xs sm:text-sm font-bold">
+                            ថ្នាក់ទី ១
+                        </span>
+                        <span id="current-op-badge" class="bg-emerald-100 text-emerald-800 border border-emerald-300 px-2.5 py-1 rounded-full text-xs sm:text-sm font-bold">
+                            បូកលេខ (+)
+                        </span>
+                    </div>
+
+                    <!-- Input Mode Toggle (Multiple Choice vs Keypad) -->
+                    <button id="mode-toggle-btn" onclick="toggleInputMode()" class="bg-amber-100 hover:bg-amber-200 text-amber-800 border-2 border-amber-300 px-2.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1 transition">
+                        <span>⌨️</span> <span id="mode-toggle-text">វាយបញ្ចូលចម្លើយ</span>
+                    </button>
+                </div>
+
+                <!-- Level Progress Bar (10 Questions per round) -->
+                <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold text-slate-500 whitespace-nowrap">វឌ្ឍនភាព៖</span>
+                    <div class="w-full bg-slate-200 h-3 rounded-full overflow-hidden border border-slate-300">
+                        <div id="level-progress-bar" class="bg-gradient-to-r from-emerald-400 to-sky-500 h-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <span id="level-progress-text" class="text-xs font-bold text-sky-700 whitespace-nowrap">០/១០</span>
+                </div>
+            </div>
+
+            <!-- Main Question Card -->
+            <div id="question-card" class="bg-white rounded-3xl p-4 sm:p-7 shadow-lg border-4 border-sky-300 text-center relative">
+                
+                <!-- Topic Subtitle (e.g. Decimal, Multi-step, Remainder) -->
+                <div id="topic-tag" class="inline-block bg-purple-100 text-purple-800 border border-purple-300 px-3 py-0.5 rounded-full text-xs font-bold mb-3">
+                    លំហាត់គណិតវិទ្យា
+                </div>
+
+                <!-- Visual Aid / Step-by-Step Hint Toggle & Container -->
+                <div class="mb-4">
+                    <div class="flex justify-center items-center gap-2 mb-2">
+                        <button onclick="toggleVisualAid()" id="visual-toggle-btn" class="text-xs sm:text-sm bg-yellow-100 hover:bg-yellow-200 text-yellow-800 border border-yellow-400 px-3 py-1 rounded-full font-semibold flex items-center gap-1 transition">
+                            <span>💡</span> <span id="visual-toggle-text">លាក់ជំនួយដោះស្រាយ</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Visual Aid / Step-by-step Display Area -->
+                    <div id="visual-aid-box" class="bg-sky-50/90 border-2 border-dashed border-sky-300 rounded-2xl p-3 sm:p-4 min-h-[75px] flex flex-col items-center justify-center transition-all">
+                        <div id="visual-content" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xl sm:text-2xl w-full">
+                            <!-- Icons or Step-by-step breakdown dynamically injected here -->
+                        </div>
+                        <p id="visual-hint-text" class="text-xs sm:text-sm text-sky-800 font-semibold mt-2"></p>
+                    </div>
+                </div>
+
+                <!-- Math Equation Display -->
+                <div id="equation-container" class="my-4 sm:my-5 py-4 px-3 bg-amber-50 rounded-3xl border-2 border-amber-200 flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-3xl sm:text-5xl font-bold text-slate-800">
+                    <span id="expression-display" class="text-sky-700 tracking-wide">៥ + ៣</span>
+                    <span class="text-slate-400">=</span>
+                    <span id="answer-box" class="min-w-[80px] sm:min-w-[120px] px-3 py-1 bg-white border-4 border-dashed border-purple-400 rounded-2xl text-purple-600">?</span>
+                </div>
+
+                <!-- Feedback Message Banner -->
+                <div id="feedback-banner" class="min-h-[44px] flex items-center justify-center my-2">
+                    <p id="feedback-text" class="text-base sm:text-xl font-bold transition-all"></p>
+                </div>
+
+                <!-- ANSWER AREA 1: 4 Multiple Choice Buttons -->
+                <div id="choices-container" class="grid grid-cols-2 gap-3 sm:gap-4 max-w-xl mx-auto mt-2">
+                    <!-- Choice buttons generated via JS -->
+                </div>
+
+                <!-- ANSWER AREA 2: Enhanced Number Keypad (Supports Decimal Point '.' for Grade 5-6) -->
+                <div id="keypad-container" class="hidden max-w-xs mx-auto mt-2 space-y-2">
+                    <div class="grid grid-cols-3 gap-2">
+                        <button onclick="pressKey('1')" class="btn-kid bg-slate-100 hover:bg-slate-200 border-2 border-slate-300 rounded-2xl py-2.5 text-2xl font-bold text-slate-700" data-digit="1">១</button>
+                        <button onclick="pressKey('2')" class="btn-kid bg-slate-100 hover:bg-slate-200 border-2 border-slate-300 rounded-2xl py-2.5 text-2xl font-bold text-slate-700" data-digit="2">២</button>
+                        <button onclick="pressKey('3')" class="btn-kid bg-slate-100 hover:bg-slate-200 border-2 border-slate-300 rounded-2xl py-2.5 text-2xl font-bold text-slate-700" data-digit="3">៣</button>
+                        <button onclick="pressKey('4')" class="btn-kid bg-slate-100 hover:bg-slate-200 border-2 border-slate-300 rounded-2xl py-2.5 text-2xl font-bold text-slate-700" data-digit="4">៤</button>
+                        <button onclick="pressKey('5')" class="btn-kid bg-slate-100 hover:bg-slate-200 border-2 border-slate-300 rounded-2xl py-2.5 text-2xl font-bold text-slate-700" data-digit="5">៥</button>
+                        <button onclick="pressKey('6')" class="btn-kid bg-slate-100 hover:bg-slate-200 border-2 border-slate-300 rounded-2xl py-2.5 text-2xl font-bold text-slate-700" data-digit="6">៦</button>
+                        <button onclick="pressKey('7')" class="btn-kid bg-slate-100 hover:bg-slate-200 border-2 border-slate-300 rounded-2xl py-2.5 text-2xl font-bold text-slate-700" data-digit="7">៧</button>
+                        <button onclick="pressKey('8')" class="btn-kid bg-slate-100 hover:bg-slate-200 border-2 border-slate-300 rounded-2xl py-2.5 text-2xl font-bold text-slate-700" data-digit="8">៨</button>
+                        <button onclick="pressKey('9')" class="btn-kid bg-slate-100 hover:bg-slate-200 border-2 border-slate-300 rounded-2xl py-2.5 text-2xl font-bold text-slate-700" data-digit="9">៩</button>
+                        <button onclick="pressKey('.')" class="btn-kid bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 rounded-2xl py-2.5 text-2xl font-bold text-amber-800">.</button>
+                        <button onclick="pressKey('0')" class="btn-kid bg-slate-100 hover:bg-slate-200 border-2 border-slate-300 rounded-2xl py-2.5 text-2xl font-bold text-slate-700" data-digit="0">០</button>
+                        <button onclick="clearKeypad()" class="btn-kid bg-rose-100 hover:bg-rose-200 border-2 border-rose-300 rounded-2xl py-2.5 text-base font-bold text-rose-700">លុប</button>
+                    </div>
+                    <button onclick="submitKeypadAnswer()" class="w-full btn-kid btn-green bg-emerald-500 hover:bg-emerald-600 border-2 border-emerald-700 rounded-2xl py-3 text-lg font-bold text-white">
+                        ផ្ទៀងផ្ទាត់ចម្លើយ ✓
+                    </button>
+                </div>
+
+                <!-- Next Question Button (Shown after correct answer) -->
+                <div id="next-btn-container" class="hidden mt-5">
+                    <button onclick="generateQuestion()" class="btn-kid btn-blue bg-sky-500 hover:bg-sky-600 text-white text-lg sm:text-xl font-bold px-8 py-3 rounded-full border-4 border-sky-700 inline-flex items-center gap-2 animate-bounce">
+                        <span>សំណួរបន្ទាប់</span> <span>➡️</span>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-3 text-xs sm:text-sm text-slate-500">
+        បង្កើតឡើងសម្រាប់ជំនួយការសិក្សាគណិតវិទ្យាកុមារកម្ពុជា (ថ្នាក់ទី ១ - ទី ៦) 🇰🇭
+    </footer>
+
+    <!-- STICKER / REWARD COLLECTION MODAL -->
+    <div id="stickers-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-40 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-5 sm:p-6 border-4 border-purple-300 shadow-2xl animate-bounce-in max-h-[85vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b-2 border-slate-100 pb-3 mb-4">
+                <div class="flex items-center gap-2">
+                    <span class="text-3xl">🏆</span>
+                    <h3 class="text-lg sm:text-xl font-moul text-purple-800">តារាងរង្វាន់តុក្កតា</h3>
+                </div>
+                <button onclick="closeStickersModal()" class="w-9 h-9 bg-slate-100 hover:bg-slate-200 rounded-full font-bold text-slate-600 flex items-center justify-center text-lg">✕</button>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-600 mb-4 bg-purple-50 p-3 rounded-2xl border border-purple-200">
+                ឆ្លើយសំណួរឱ្យបានត្រឹមត្រូវដើម្បីសន្សំផ្កាយ ⭐ និងដោះសោរូបតុក្កតា និងមេដាយកិត្តិយស!
+            </p>
+
+            <!-- Stickers Grid -->
+            <div id="stickers-grid" class="grid grid-cols-3 gap-3">
+                <!-- Stickers injected by JS -->
+            </div>
+
+            <div class="mt-6 text-center">
+                <button onclick="closeStickersModal()" class="btn-kid btn-purple bg-purple-500 text-white font-bold px-6 py-2.5 rounded-2xl border-2 border-purple-700">
+                    បិទផ្ទាំងនេះ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // ==========================================
+        // 1. STATE & CONFIGURATION
+        // ==========================================
+        const state = {
+            grade: 1,               // 1 to 6
+            operation: 'add',       // 'add', 'sub', 'mul', 'div', 'mix'
+            currentOp: 'add',
+            expressionText: '',     // Formatted expression (e.g., "125 + 340" or "(12 + 8) × 3")
+            topicLabel: '',         // Short topic tag in Khmer
+            hintSteps: [],          // Step-by-step breakdown lines for Grades 3-6
+            visualData: null,       // Data for Grades 1-2 emoji visuals
+            correctAnswer: 0,       // Numeric answer (supports decimals up to 2 places)
+            choiceOptions: [],      // Store current options so numeral toggle updates them seamlessly
+            stars: 0,
+            streak: 0,
+            roundSolved: 0,         // Progress out of 10 in current session
+            useKhmerNumerals: true, // Toggle between ១២៣ and 123
+            soundEnabled: true,
+            showVisualAid: true,
+            inputMode: 'choices',   // 'choices' or 'keypad'
+            keypadValue: '',
+            answeredCorrectly: false
+        };
+
+        // Grade Definitions (Grades 1 to 6 aligned with Cambodian Primary Curriculum)
+        const gradesConfig = [
+            {
+                grade: 1,
+                title: 'ថ្នាក់ទី ១',
+                subtitle: 'លេខ ១ ដល់ ២០ (មានរូបភាពរាប់)',
+                icon: '🐣',
+                activeBg: 'bg-sky-500 border-sky-700 text-white btn-blue',
+                subActive: 'text-sky-100'
+            },
+            {
+                grade: 2,
+                title: 'ថ្នាក់ទី ២',
+                subtitle: 'លេខដល់ ១០០ និងមេលេខ ២, ៣, ៤, ៥, ១០',
+                icon: '🦁',
+                activeBg: 'bg-emerald-500 border-emerald-700 text-white btn-green',
+                subActive: 'text-emerald-100'
+            },
+            {
+                grade: 3,
+                title: 'ថ្នាក់ទី ៣',
+                subtitle: 'លេខដល់ ១,០០០ និងមេលេខ ១ ដល់ ១០',
+                icon: '🐬',
+                activeBg: 'bg-amber-500 border-amber-700 text-white btn-orange',
+                subActive: 'text-amber-100'
+            },
+            {
+                grade: 4,
+                title: 'ថ្នាក់ទី ៤',
+                subtitle: 'លេខដល់ ១០,០០០ គុណ និងចែក ២-៣ ខ្ទង់',
+                icon: '🦅',
+                activeBg: 'bg-purple-500 border-purple-700 text-white btn-purple',
+                subActive: 'text-purple-100'
+            },
+            {
+                grade: 5,
+                title: 'ថ្នាក់ទី ៥',
+                subtitle: 'លេខដល់ ១០០,០០០ និងចំនួនទសភាគ',
+                icon: '🚀',
+                activeBg: 'bg-teal-500 border-teal-700 text-white btn-teal',
+                subActive: 'text-teal-100'
+            },
+            {
+                grade: 6,
+                title: 'ថ្នាក់ទី ៦',
+                subtitle: 'ចំនួនទសភាគ ភាគរយ និងប្រមាណវិធីចម្រុះ',
+                icon: '👑',
+                activeBg: 'bg-indigo-500 border-indigo-700 text-white btn-indigo',
+                subActive: 'text-indigo-100'
+            }
+        ];
+
+        // Khmer & Arabic Digits Formatting
+        const khmerDigits = ['០', '១', '២', '៣', '៤', '៥', '៦', '៧', '៨', '៩'];
+        function formatNumStr(input) {
+            const str = input.toString();
+            if (!state.useKhmerNumerals) return str;
+            return str.split('').map(char => {
+                if (char >= '0' && char <= '9') {
+                    return khmerDigits[parseInt(char, 10)];
+                }
+                return char;
+            }).join('');
+        }
+
+        // Fun Visual Items for Counting (Grades 1-2)
+        const visualItems = [
+            { icon: '🍎', name: 'ផ្លែប៉ោម' },
+            { icon: '🥭', name: 'ផ្លែស្វាយ' },
+            { icon: '🍌', name: 'ផ្លែចេក' },
+            { icon: '⭐', name: 'ផ្កាយ' },
+            { icon: '🐥', name: 'កូនមាន់' },
+            { icon: '🍓', name: 'ផ្លែស្ត្របឺរី' },
+            { icon: '🐰', name: 'កូនទន្សាយ' },
+            { icon: '🎈', name: 'ប៉េងប៉ោង' }
+        ];
+
+        // Positive Encouragement Messages in Khmer
+        const positiveMessages = [
+            "ពូកែណាស់! 🎉",
+            "ត្រឹមត្រូវ! អស្ចារ្យមែនទែន! 🌟",
+            "ឆ្លាតណាស់! បន្តទៀតណា! 👏",
+            "ល្អឥតខ្ចោះ! 🥳",
+            "ជយោ! ធ្វើបានត្រឹមត្រូវហើយ! 🏆"
+        ];
+
+        const tryAgainMessages = [
+            "មិនទាន់ត្រូវទេ ព្យាយាមម្តងទៀតណា! 💪",
+            "ជិតត្រូវហើយ គិតម្តងទៀតមើល៍! 🤔",
+            "កុំអាលអស់សង្ឃឹម សាកល្បងម្តងទៀត! 🌈"
+        ];
+
+        // Collectible Stickers / Badges (Expanded for Grades 1-6)
+        const stickersList = [
+            { starsReq: 3, icon: '🐣', name: 'កូនមាន់តូច' },
+            { starsReq: 6, icon: '🐰', name: 'ទន្សាយឆ្លាត' },
+            { starsReq: 10, icon: '🐼', name: 'ខ្លាឃ្មុំផេនដា' },
+            { starsReq: 15, icon: '🦁', name: 'តោតូចក្លាហាន' },
+            { starsReq: 20, icon: '🐬', name: 'ផ្សោតមេគង្គ' },
+            { starsReq: 30, icon: '🦅', name: 'ឥន្ទ្រីទេព' },
+            { starsReq: 40, icon: '🦄', name: 'សេះដុះស្នែង' },
+            { starsReq: 50, icon: '🚀', name: 'យានអវកាស' },
+            { starsReq: 65, icon: '👑', name: 'ជើងឯកគណិតវិទ្យា' }
+        ];
+
+        // ==========================================
+        // 2. SOUND EFFECTS (Web Audio API - No External Files)
+        // ==========================================
+        let audioCtx = null;
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playSound(type) {
+            if (!state.soundEnabled) return;
+            try {
+                initAudio();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+
+                if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(680, now + 0.08);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+                    osc.start(now);
+                    osc.stop(now + 0.08);
+                } else if (type === 'correct') {
+                    const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+                    notes.forEach((freq, idx) => {
+                        const o = audioCtx.createOscillator();
+                        const g = audioCtx.createGain();
+                        o.type = 'triangle';
+                        o.connect(g);
+                        g.connect(audioCtx.destination);
+                        o.frequency.setValueAtTime(freq, now + idx * 0.08);
+                        g.gain.setValueAtTime(0.2, now + idx * 0.08);
+                        g.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.08 + 0.25);
+                        o.start(now + idx * 0.08);
+                        o.stop(now + idx * 0.08 + 0.25);
+                    });
+                } else if (type === 'wrong') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(240, now);
+                    osc.frequency.linearRampToValueAtTime(180, now + 0.25);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                }
+            } catch (e) {
+                console.warn('Audio error:', e);
+            }
+        }
+
+        function toggleSound() {
+            state.soundEnabled = !state.soundEnabled;
+            document.getElementById('sound-btn').textContent = state.soundEnabled ? '🔊' : '🔇';
+            if (state.soundEnabled) playSound('click');
+        }
+
+        // ==========================================
+        // 3. LOCAL STORAGE & UI UPDATES
+        // ==========================================
+        function loadProgress() {
+            try {
+                const savedStars = localStorage.getItem('khmer_math_stars');
+                if (savedStars) {
+                    state.stars = parseInt(savedStars, 10) || 0;
+                }
+                const savedNumPref = localStorage.getItem('khmer_math_numerals');
+                if (savedNumPref !== null) {
+                    state.useKhmerNumerals = savedNumPref === 'true';
+                }
+            } catch (e) {}
+            updateStatsUI();
+            renderGradeButtons();
+        }
+
+        function saveProgress() {
+            try {
+                localStorage.setItem('khmer_math_stars', state.stars.toString());
+                localStorage.setItem('khmer_math_numerals', state.useKhmerNumerals.toString());
+            } catch (e) {}
+        }
+
+        function updateStatsUI() {
+            document.getElementById('star-count').textContent = formatNumStr(state.stars);
+            document.getElementById('streak-count').textContent = formatNumStr(state.streak);
+            document.getElementById('numeral-btn').textContent = state.useKhmerNumerals ? 'លេខខ្មែរ (១២៣)' : 'លេខអារ៉ាប់ (123)';
+
+            // Progress bar (out of 10 per round)
+            const pct = Math.min((state.roundSolved % 10) * 10, 100);
+            document.getElementById('level-progress-bar').style.width = `${pct}%`;
+            document.getElementById('level-progress-text').textContent = `${formatNumStr(state.roundSolved % 10)}/${formatNumStr(10)}`;
+
+            // Update keypad digit labels if needed
+            document.querySelectorAll('#keypad-container button[data-digit]').forEach(btn => {
+                btn.textContent = formatNumStr(btn.getAttribute('data-digit'));
+            });
+        }
+
+        function toggleNumerals() {
+            playSound('click');
+            state.useKhmerNumerals = !state.useKhmerNumerals;
+            saveProgress();
+            updateStatsUI();
+            renderGradeButtons();
+
+            // Refresh active game texts if currently in game view
+            if (!document.getElementById('game-view').classList.contains('hidden')) {
+                document.getElementById('current-grade-badge').textContent = `ថ្នាក់ទី ${formatNumStr(state.grade)}`;
+                document.getElementById('expression-display').textContent = formatNumStr(state.expressionText);
+                
+                const ansBox = document.getElementById('answer-box');
+                if (state.answeredCorrectly) {
+                    ansBox.textContent = formatNumStr(state.correctAnswer);
+                } else if (state.inputMode === 'keypad' && state.keypadValue !== '') {
+                    ansBox.textContent = formatNumStr(state.keypadValue);
+                }
+
+                renderVisualAndHints();
+                renderChoiceButtonsFromState();
+            }
+        }
+
+        // ==========================================
+        // 4. NAVIGATION & GRADE SELECTION
+        // ==========================================
+        function renderGradeButtons() {
+            const grid = document.getElementById('grade-grid');
+            grid.innerHTML = '';
+
+            gradesConfig.forEach(cfg => {
+                const isSelected = state.grade === cfg.grade;
+                const btn = document.createElement('button');
+                btn.onclick = () => selectGrade(cfg.grade);
+                
+                if (isSelected) {
+                    btn.className = `btn-kid p-3.5 rounded-2xl border-4 text-left transition flex items-center gap-3 ${cfg.activeBg}`;
+                } else {
+                    btn.className = `btn-kid p-3.5 rounded-2xl border-4 text-left transition flex items-center gap-3 bg-white border-slate-300 text-slate-700 hover:bg-slate-50`;
+                }
+
+                btn.innerHTML = `
+                    <span class="text-3xl ${isSelected ? 'bg-white/20' : 'bg-slate-100'} p-2 rounded-2xl">${cfg.icon}</span>
+                    <div>
+                        <div class="text-base sm:text-lg font-bold">${formatNumStr(cfg.title)}</div>
+                        <div class="text-xs ${isSelected ? cfg.subActive : 'text-slate-500'} leading-snug">${formatNumStr(cfg.subtitle)}</div>
+                    </div>
+                `;
+                grid.appendChild(btn);
+            });
+        }
+
+        function selectGrade(grade) {
+            playSound('click');
+            state.grade = grade;
+            renderGradeButtons();
+        }
+
+        function startGame(operation) {
+            playSound('click');
+            state.operation = operation;
+            state.roundSolved = 0;
+            updateStatsUI();
+
+            // Update Badges
+            document.getElementById('current-grade-badge').textContent = `ថ្នាក់ទី ${formatNumStr(state.grade)}`;
+            const opNames = {
+                'add': 'បូកលេខ (+)',
+                'sub': 'ដកលេខ (-)',
+                'mul': 'គុណលេខ (×)',
+                'div': 'ចែកលេខ (÷)',
+                'mix': 'លំហាត់ចម្រុះ 🎲'
+            };
+            document.getElementById('current-op-badge').textContent = opNames[operation];
+
+            // For Grades 4-6, default to Keypad or let user easily switch; keeping Choices as default is friendly on mobile, user can toggle anytime
+            document.getElementById('home-view').classList.add('hidden');
+            document.getElementById('game-view').classList.remove('hidden');
+
+            generateQuestion();
+        }
+
+        function goHome() {
+            playSound('click');
+            document.getElementById('game-view').classList.add('hidden');
+            document.getElementById('home-view').classList.remove('hidden');
+        }
+
+        function toggleInputMode() {
+            playSound('click');
+            state.inputMode = state.inputMode === 'choices' ? 'keypad' : 'choices';
+            const choicesEl = document.getElementById('choices-container');
+            const keypadEl = document.getElementById('keypad-container');
+            const toggleText = document.getElementById('mode-toggle-text');
+
+            if (state.inputMode === 'keypad') {
+                choicesEl.classList.add('hidden');
+                keypadEl.classList.remove('hidden');
+                toggleText.textContent = 'ប្តូរជាជម្រើស ៤';
+                state.keypadValue = '';
+                if (!state.answeredCorrectly) {
+                    document.getElementById('answer-box').textContent = '?';
+                }
+            } else {
+                keypadEl.classList.add('hidden');
+                choicesEl.classList.remove('hidden');
+                toggleText.textContent = 'វាយបញ្ចូលចម្លើយ';
+            }
+        }
+
+        function toggleVisualAid() {
+            playSound('click');
+            state.showVisualAid = !state.showVisualAid;
+            const box = document.getElementById('visual-aid-box');
+            const btnText = document.getElementById('visual-toggle-text');
+            if (state.showVisualAid) {
+                box.classList.remove('hidden');
+                btnText.textContent = 'លាក់ជំនួយដោះស្រាយ';
+            } else {
+                box.classList.add('hidden');
+                btnText.textContent = 'បង្ហាញជំនួយដោះស្រាយ';
+            }
+        }
+
+        // ==========================================
+        // 5. QUESTION GENERATOR (GRADES 1 TO 6)
+        // ==========================================
+        function randInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function roundDec(num, places = 2) {
+            return Math.round(num * Math.pow(10, places)) / Math.pow(10, places);
+        }
+
+        function generateQuestion() {
+            state.answeredCorrectly = false;
+            state.keypadValue = '';
+            state.visualData = null;
+            state.hintSteps = [];
+
+            // Reset UI elements
+            document.getElementById('next-btn-container').classList.add('hidden');
+            document.getElementById('feedback-text').textContent = '';
+            const ansBox = document.getElementById('answer-box');
+            ansBox.textContent = '?';
+            ansBox.className = "min-w-[80px] sm:min-w-[120px] px-3 py-1 bg-white border-4 border-dashed border-purple-400 rounded-2xl text-purple-600";
+
+            // Determine operation
+            const ops = ['add', 'sub', 'mul', 'div'];
+            state.currentOp = state.operation === 'mix' ? ops[randInt(0, 3)] : state.operation;
+
+            const g = state.grade;
+            const op = state.currentOp;
+
+            // ------------------------------------------
+            // GRADE 1: Numbers 1 - 20 with Visual Objects
+            // ------------------------------------------
+            if (g === 1) {
+                if (op === 'add') {
+                    const n1 = randInt(1, 10), n2 = randInt(1, 10);
+                    state.expressionText = `${n1} + ${n2}`;
+                    state.correctAnswer = n1 + n2;
+                    state.topicLabel = 'ថ្នាក់ទី ១ • បូកលេខត្រឹម ២០';
+                    state.visualData = { type: 'add', n1, n2, item: visualItems[randInt(0, visualItems.length - 1)] };
+                } else if (op === 'sub') {
+                    const n1 = randInt(3, 18), n2 = randInt(1, n1);
+                    state.expressionText = `${n1} - ${n2}`;
+                    state.correctAnswer = n1 - n2;
+                    state.topicLabel = 'ថ្នាក់ទី ១ • ដកលេខត្រឹម ២០';
+                    state.visualData = { type: 'sub', n1, n2, item: visualItems[randInt(0, visualItems.length - 1)] };
+                } else if (op === 'mul') {
+                    const n1 = randInt(1, 4), n2 = [2, 5][randInt(0, 1)];
+                    state.expressionText = `${n1} × ${n2}`;
+                    state.correctAnswer = n1 * n2;
+                    state.topicLabel = 'ថ្នាក់ទី ១ • មេលេខមូលដ្ឋាន (×២, ×៥)';
+                    state.visualData = { type: 'mul', n1, n2, item: visualItems[randInt(0, visualItems.length - 1)] };
+                } else {
+                    const n2 = 2, ans = randInt(1, 6), n1 = n2 * ans;
+                    state.expressionText = `${n1} ÷ ${n2}`;
+                    state.correctAnswer = ans;
+                    state.topicLabel = 'ថ្នាក់ទី ១ • ចែកជា ២ ចំណែកស្មើគ្នា';
+                    state.visualData = { type: 'div', n1, n2, item: visualItems[randInt(0, visualItems.length - 1)] };
+                }
+            }
+
+            // ------------------------------------------
+            // GRADE 2: Numbers up to 100 & Tables 2,3,4,5,10
+            // ------------------------------------------
+            else if (g === 2) {
+                if (op === 'add') {
+                    const n1 = randInt(10, 65), n2 = randInt(5, 34);
+                    state.expressionText = `${n1} + ${n2}`;
+                    state.correctAnswer = n1 + n2;
+                    state.topicLabel = 'ថ្នាក់ទី ២ • បូកលេខត្រឹម ១០០';
+                    state.hintSteps = [
+                        `ជំហានទី ១៖ បូកខ្ទង់រាយ (${n1 % 10} + ${n2 % 10} = ${(n1 % 10) + (n2 % 10)})`,
+                        `ជំហានទី ២៖ បូកខ្ទង់ដប់ (${Math.floor(n1/10)*10} + ${Math.floor(n2/10)*10} = ${(Math.floor(n1/10) + Math.floor(n2/10))*10})`
+                    ];
+                } else if (op === 'sub') {
+                    const n1 = randInt(20, 95), n2 = randInt(5, n1 - 2);
+                    state.expressionText = `${n1} - ${n2}`;
+                    state.correctAnswer = n1 - n2;
+                    state.topicLabel = 'ថ្នាក់ទី ២ • ដកលេខត្រឹម ១០០';
+                    state.hintSteps = [
+                        `គន្លឹះ៖ រាប់ថយក្រោយ ឬដកខ្ទង់រាយជាមុន រួចដកខ្ទង់ដប់!`,
+                        `ពិនិត្យ៖ ចម្លើយ + ${n2} ត្រូវស្មើនឹង ${n1}`
+                    ];
+                } else if (op === 'mul') {
+                    const n1 = [2, 3, 4, 5, 10][randInt(0, 4)], n2 = randInt(1, 10);
+                    state.expressionText = `${n1} × ${n2}`;
+                    state.correctAnswer = n1 * n2;
+                    state.topicLabel = 'ថ្នាក់ទី ២ • មេគុណ (២, ៣, ៤, ៥, ១០)';
+                    if (n1 <= 5 && n2 <= 6) {
+                        state.visualData = { type: 'mul', n1, n2, item: visualItems[randInt(0, visualItems.length - 1)] };
+                    } else {
+                        state.hintSteps = [`រំឭកមេលេខ ${n1}៖ បូកលេខ ${n2} ចំនួន ${n1} ដង`];
+                    }
+                } else {
+                    const n2 = [2, 3, 4, 5, 10][randInt(0, 4)], ans = randInt(1, 10), n1 = n2 * ans;
+                    state.expressionText = `${n1} ÷ ${n2}`;
+                    state.correctAnswer = ans;
+                    state.topicLabel = 'ថ្នាក់ទី ២ • ប្រមាណវិធីចែក';
+                    if (n1 <= 20) {
+                        state.visualData = { type: 'div', n1, n2, item: visualItems[randInt(0, visualItems.length - 1)] };
+                    } else {
+                        state.hintSteps = [`គន្លឹះ៖ តើ ${n2} គុណនឹងលេខប៉ុន្មានស្មើ ${n1}?`];
+                    }
+                }
+            }
+
+            // ------------------------------------------
+            // GRADE 3: Numbers up to 1,000 & Full Tables 1-10
+            // ------------------------------------------
+            else if (g === 3) {
+                if (op === 'add') {
+                    const n1 = randInt(120, 650), n2 = randInt(110, 340);
+                    state.expressionText = `${n1} + ${n2}`;
+                    state.correctAnswer = n1 + n2;
+                    state.topicLabel = 'ថ្នាក់ទី ៣ • បូកលេខដល់ ១,០០០';
+                    const h1 = Math.floor(n1/100)*100, h2 = Math.floor(n2/100)*100;
+                    state.hintSteps = [
+                        `បំបែកខ្ទង់រយ៖ ${h1} + ${h2} = ${h1 + h2}`,
+                        `បូកបន្ថែមខ្ទង់ដប់ និងខ្ទង់រាយ៖ ${n1 % 100} + ${n2 % 100} = ${(n1 % 100) + (n2 % 100)}`
+                    ];
+                } else if (op === 'sub') {
+                    const n1 = randInt(300, 980), n2 = randInt(105, n1 - 20);
+                    state.expressionText = `${n1} - ${n2}`;
+                    state.correctAnswer = n1 - n2;
+                    state.topicLabel = 'ថ្នាក់ទី ៣ • ដកលេខដល់ ១,០០០';
+                    state.hintSteps = [
+                        `គន្លឹះ៖ ដកតាមខ្ទង់ពីស្តាំទៅឆ្វេង (ខ្ទង់រាយ → ខ្ទង់ដប់ → ខ្ទង់រយ)`,
+                        `បើខ្ទង់លើតូចជាងខ្ទង់ក្រោម ត្រូវខ្ចី ១ ពីខ្ទង់បន្ទាប់!`
+                    ];
+                } else if (op === 'mul') {
+                    const n1 = randInt(3, 10), n2 = randInt(4, 10);
+                    state.expressionText = `${n1} × ${n2}`;
+                    state.correctAnswer = n1 * n2;
+                    state.topicLabel = 'ថ្នាក់ទី ៣ • មេគុណពេញលេញ (១ - ១០)';
+                    state.hintSteps = [
+                        `គន្លឹះ៖ ${n1} × ${n2} មានតម្លៃស្មើនឹង ${n2} × ${n1}`,
+                        `អាចបំបែកជា (${n1} × 5) + (${n1} × ${n2 - 5}) បើ ${n2} ធំជាង ៥`
+                    ];
+                } else {
+                    const n2 = randInt(3, 10), ans = randInt(3, 10), n1 = n2 * ans;
+                    state.expressionText = `${n1} ÷ ${n2}`;
+                    state.correctAnswer = ans;
+                    state.topicLabel = 'ថ្នាក់ទី ៣ • ចែកលេខដាច់';
+                    state.hintSteps = [
+                        `រកផលគុណបញ្ច្រាស៖ ${n2} × [ ? ] = ${n1}`,
+                        `រំឭកមេលេខ ${n2} រហូតដល់ផលគុណស្មើ ${n1}`
+                    ];
+                }
+            }
+
+            // ------------------------------------------
+            // GRADE 4: Numbers up to 10,000 & Multi-digit × / ÷
+            // ------------------------------------------
+            else if (g === 4) {
+                if (op === 'add') {
+                    const n1 = randInt(1200, 6500), n2 = randInt(1100, 3400);
+                    state.expressionText = `${n1} + ${n2}`;
+                    state.correctAnswer = n1 + n2;
+                    state.topicLabel = 'ថ្នាក់ទី ៤ • បូកលេខដល់ ១០,០០០';
+                    state.hintSteps = [
+                        `បូកខ្ទង់ពាន់៖ ${Math.floor(n1/1000)*1000} + ${Math.floor(n2/1000)*1000} = ${(Math.floor(n1/1000)+Math.floor(n2/1000))*1000}`,
+                        `បូកផ្នែកដែលនៅសល់៖ ${n1 % 1000} + ${n2 % 1000} = ${(n1 % 1000) + (n2 % 1000)}`
+                    ];
+                } else if (op === 'sub') {
+                    const n1 = randInt(2500, 9900), n2 = randInt(1100, n1 - 250);
+                    state.expressionText = `${n1} - ${n2}`;
+                    state.correctAnswer = n1 - n2;
+                    state.topicLabel = 'ថ្នាក់ទី ៤ • ដកលេខដល់ ១០,០០០';
+                    state.hintSteps = [
+                        `រៀបលេខឱ្យត្រូវតាមខ្ទង់ (រាយ ដប់ រយ ពាន់)`,
+                        `ដកពីស្តាំទៅឆ្វេងដោយប្រុងប្រយ័ត្នចំពោះការខ្ចីលេខ`
+                    ];
+                } else if (op === 'mul') {
+                    // 2-digit × 1-digit or 2-digit × 10/20
+                    const n1 = randInt(14, 48), n2 = randInt(4, 9);
+                    const tens = Math.floor(n1 / 10) * 10, ones = n1 % 10;
+                    state.expressionText = `${n1} × ${n2}`;
+                    state.correctAnswer = n1 * n2;
+                    state.topicLabel = 'ថ្នាក់ទី ៤ • គុណលេខ ២ ខ្ទង់នឹង ១ ខ្ទង់';
+                    state.hintSteps = [
+                        `ជំហានទី ១៖ គុណខ្ទង់ដប់ (${tens} × ${n2} = ${tens * n2})`,
+                        `ជំហានទី ២៖ គុណខ្ទង់រាយ (${ones} × ${n2} = ${ones * n2}) រួចបូកបញ្ចូលគ្នា!`
+                    ];
+                } else {
+                    // 2-3 digit ÷ 1-digit (exact)
+                    const n2 = randInt(3, 9), ans = randInt(12, 35), n1 = n2 * ans;
+                    state.expressionText = `${n1} ÷ ${n2}`;
+                    state.correctAnswer = ans;
+                    state.topicLabel = 'ថ្នាក់ទី ៤ • ចែកលេខ ២-៣ ខ្ទង់នឹង ១ ខ្ទង់';
+                    state.hintSteps = [
+                        `ចែកពីខ្ទង់ខាងឆ្វេងបំផុតមុន ហើយទម្លាក់លេខបន្ទាប់ម្តងមួយខ្ទង់`,
+                        `ផ្ទៀងផ្ទាត់៖ ផលចែក × ${n2} ត្រូវស្មើនឹង ${n1}`
+                    ];
+                }
+            }
+
+            // ------------------------------------------
+            // GRADE 5: Numbers up to 100,000 & Decimals (ចំនួនទសភាគ)
+            // ------------------------------------------
+            else if (g === 5) {
+                const useDecimal = Math.random() < 0.55; // Mix large whole numbers and decimals
+                if (op === 'add') {
+                    if (useDecimal) {
+                        const n1 = roundDec(randInt(15, 250) / 10, 1);
+                        const n2 = roundDec(randInt(12, 180) / 10, 1);
+                        state.expressionText = `${n1} + ${n2}`;
+                        state.correctAnswer = roundDec(n1 + n2, 1);
+                        state.topicLabel = 'ថ្នាក់ទី ៥ • បូកចំនួនទសភាគ';
+                        state.hintSteps = [
+                            `ដាក់ក្បៀសទសភាគ (.) ឱ្យត្រង់ជួរគ្នាជាមុនសិន!`,
+                            `បូកផ្នែកទសភាគ រួចសឹមបូកផ្នែកគត់`
+                        ];
+                    } else {
+                        const n1 = randInt(12500, 55000), n2 = randInt(10500, 42000);
+                        state.expressionText = `${n1} + ${n2}`;
+                        state.correctAnswer = n1 + n2;
+                        state.topicLabel = 'ថ្នាក់ទី ៥ • បូកលេខដល់ ១០០,០០០';
+                        state.hintSteps = [
+                            `បូកខ្ទង់ម៉ឺន និងខ្ទង់ពាន់៖ ${Math.floor(n1/1000)}ពាន់ + ${Math.floor(n2/1000)}ពាន់`,
+                            `បូកបន្ថែម ៣ ខ្ទង់ចុងក្រោយ៖ ${n1 % 1000} + ${n2 % 1000}`
+                        ];
+                    }
+                } else if (op === 'sub') {
+                    if (useDecimal) {
+                        const n1 = roundDec(randInt(85, 350) / 10, 1);
+                        const n2 = roundDec(randInt(15, Math.floor(n1 * 10) - 5) / 10, 1);
+                        state.expressionText = `${n1} - ${n2}`;
+                        state.correctAnswer = roundDec(n1 - n2, 1);
+                        state.topicLabel = 'ថ្នាក់ទី ៥ • ដកចំនួនទសភាគ';
+                        state.hintSteps = [
+                            `តម្រៀបក្បៀសទសភាគ (.) ឱ្យត្រង់គ្នា ហើយដកពីស្តាំទៅឆ្វេង`,
+                            `កុំភ្លេចដាក់ក្បៀស (.) នៅក្នុងផលដកឱ្យត្រង់ជួរ!`
+                        ];
+                    } else {
+                        const n1 = randInt(25000, 95000), n2 = randInt(10500, n1 - 1500);
+                        state.expressionText = `${n1} - ${n2}`;
+                        state.correctAnswer = n1 - n2;
+                        state.topicLabel = 'ថ្នាក់ទី ៥ • ដកលេខដល់ ១០០,០០០';
+                        state.hintSteps = [
+                            `ដកតាមខ្ទង់ពីស្តាំទៅឆ្វេង (រាយ ដប់ រយ ពាន់ ម៉ឺន)`
+                        ];
+                    }
+                } else if (op === 'mul') {
+                    if (useDecimal) {
+                        const n1 = roundDec(randInt(12, 65) / 10, 1);
+                        const n2 = randInt(2, 6);
+                        state.expressionText = `${n1} × ${n2}`;
+                        state.correctAnswer = roundDec(n1 * n2, 1);
+                        state.topicLabel = 'ថ្នាក់ទី ៥ • គុណចំនួនទសភាគនឹងចំនួនគត់';
+                        state.hintSteps = [
+                            `ជំហានទី ១៖ គុណដូចចំនួនគត់ធម្មតា (${Math.round(n1*10)} × ${n2} = ${Math.round(n1*10)*n2})`,
+                            `ជំហានទី ២៖ កាត់ក្បៀស ១ ខ្ទង់ពីស្តាំទៅឆ្វេង!`
+                        ];
+                    } else {
+                        const n1 = randInt(12, 35), n2 = randInt(11, 25);
+                        state.expressionText = `${n1} × ${n2}`;
+                        state.correctAnswer = n1 * n2;
+                        state.topicLabel = 'ថ្នាក់ទី ៥ • គុណលេខ ២ ខ្ទង់នឹង ២ ខ្ទង់';
+                        const tens = Math.floor(n2 / 10) * 10, ones = n2 % 10;
+                        state.hintSteps = [
+                            `បំបែក ${n2} ជា (${tens} + ${ones})`,
+                            `គណនា (${n1} × ${tens} = ${n1*tens}) + (${n1} × ${ones} = ${n1*ones})`
+                        ];
+                    }
+                } else {
+                    const n2 = randInt(6, 15), ans = randInt(12, 40), n1 = n2 * ans;
+                    state.expressionText = `${n1} ÷ ${n2}`;
+                    state.correctAnswer = ans;
+                    state.topicLabel = 'ថ្នាក់ទី ៥ • ចែកលេខនឹង ២ ខ្ទង់';
+                    state.hintSteps = [
+                        `ប៉ាន់ស្មានផលចែកដោយគុណ ${n2} នឹង ១០, ២០, ៣០...`,
+                        `ផ្ទៀងផ្ទាត់៖ ${n2} × ផលចែក = ${n1}`
+                    ];
+                }
+            }
+
+            // ------------------------------------------
+            // GRADE 6: Decimals (+,-,×,÷), Order of Operations & Percentages
+            // ------------------------------------------
+            else if (g === 6) {
+                if (op === 'add') {
+                    const n1 = roundDec(randInt(125, 950) / 100, 2);
+                    const n2 = roundDec(randInt(115, 850) / 100, 2);
+                    state.expressionText = `${n1} + ${n2}`;
+                    state.correctAnswer = roundDec(n1 + n2, 2);
+                    state.topicLabel = 'ថ្នាក់ទី ៦ • បូកចំនួនទសភាគ ២ ខ្ទង់';
+                    state.hintSteps = [
+                        `តម្រៀបក្បៀសទសភាគឱ្យត្រង់គ្នា (ខ្ទង់ភាគរយ ខ្ទង់ភាគដប់ និងផ្នែកគត់)`,
+                        `បូកពីស្តាំទៅឆ្វេង រួចដាក់ក្បៀសឱ្យត្រង់ជួរ`
+                    ];
+                } else if (op === 'sub') {
+                    const n1 = roundDec(randInt(450, 1500) / 100, 2);
+                    const n2 = roundDec(randInt(110, Math.floor(n1 * 100) - 25) / 100, 2);
+                    state.expressionText = `${n1} - ${n2}`;
+                    state.correctAnswer = roundDec(n1 - n2, 2);
+                    state.topicLabel = 'ថ្នាក់ទី ៦ • ដកចំនួនទសភាគ ២ ខ្ទង់';
+                    state.hintSteps = [
+                        `បើខ្ទង់ទសភាគមិនស្មើគ្នា អាចថែមលេខ ០ នៅខាងស្តាំចុងបំផុត`,
+                        `ដកដូចចំនួនគត់ រួចដាក់ក្បៀសឱ្យត្រង់ជួរ`
+                    ];
+                } else if (op === 'mul') {
+                    const n1 = roundDec(randInt(12, 45) / 10, 1);
+                    const n2 = roundDec(randInt(12, 35) / 10, 1);
+                    state.expressionText = `${n1} × ${n2}`;
+                    state.correctAnswer = roundDec(n1 * n2, 2);
+                    state.topicLabel = 'ថ្នាក់ទី ៦ • គុណចំនួនទសភាគនឹងចំនួនទសភាគ';
+                    state.hintSteps = [
+                        `គុណដូចចំនួនគត់៖ ${Math.round(n1*10)} × ${Math.round(n2*10)} = ${Math.round(n1*10)*Math.round(n2*10)}`,
+                        `រាប់ខ្ទង់ក្រោយក្បៀសសរុប (១ + ១ = ២ ខ្ទង់) រួចកាត់ក្បៀសពីស្តាំទៅឆ្វេង!`
+                    ];
+                } else if (op === 'div') {
+                    // Decimal division resulting in clean quotient
+                    const n2 = roundDec(randInt(2, 8) / 10, 1); // 0.2 to 0.8
+                    const ans = randInt(4, 25);
+                    const n1 = roundDec(n2 * ans, 1);
+                    state.expressionText = `${n1} ÷ ${n2}`;
+                    state.correctAnswer = ans;
+                    state.topicLabel = 'ថ្នាក់ទី ៦ • ចែកចំនួនទសភាគ';
+                    state.hintSteps = [
+                        `គុណតំណាងចែក និងតួចែកនឹង ១០ ដើម្បីបំបាត់ក្បៀសតួចែក`,
+                        `ក្លាយជា៖ ${Math.round(n1*10)} ÷ ${Math.round(n2*10)} = ${ans}`
+                    ];
+                } else {
+                    // Mixed: Order of Operations OR Percentage calculation!
+                    const subtype = randInt(1, 2);
+                    if (subtype === 1) {
+                        // Order of operations: a + b × c  OR  (a + b) × c
+                        const a = randInt(5, 25), b = randInt(3, 12), c = randInt(2, 6);
+                        if (Math.random() < 0.5) {
+                            state.expressionText = `${a} + ${b} × ${c}`;
+                            state.correctAnswer = a + (b * c);
+                            state.topicLabel = 'ថ្នាក់ទី ៦ • លំដាប់ប្រមាណវិធី';
+                            state.hintSteps = [
+                                `ច្បាប់៖ ត្រូវធ្វើប្រមាណវិធី គុណ (×) មុន បូក (+) ជានិច្ច!`,
+                                `ជំហានទី ១៖ ${b} × ${c} = ${b * c} → បន្ទាប់មក ${a} + ${b * c}`
+                            ];
+                        } else {
+                            state.expressionText = `(${a} + ${b}) × ${c}`;
+                            state.correctAnswer = (a + b) * c;
+                            state.topicLabel = 'ថ្នាក់ទី ៦ • ប្រមាណវិធីក្នុងវង់ក្រចក';
+                            state.hintSteps = [
+                                `ច្បាប់៖ ត្រូវគណនាក្នុងវង់ក្រចក ( ) ជាមុនសិន!`,
+                                `ជំហានទី ១៖ ${a} + ${b} = ${a + b} → បន្ទាប់មក ${a + b} × ${c}`
+                            ];
+                        }
+                    } else {
+                        // Percentage of a number (e.g. 20% នៃ 150)
+                        const pct = [10, 20, 25, 50][randInt(0, 3)];
+                        const base = randInt(2, 12) * 20;
+                        state.expressionText = `${pct}% នៃ ${base}`;
+                        state.correctAnswer = (pct * base) / 100;
+                        state.topicLabel = 'ថ្នាក់ទី ៦ • ភាគរយ (%)';
+                        state.hintSteps = [
+                            `រូបមន្ត៖ (${pct} × ${base}) ÷ 100`,
+                            `ឬគិតងាយៗ៖ ${pct}% ស្មើនឹង ${pct}/100 នៃ ${base}`
+                        ];
+                    }
+                }
+            }
+
+            // Update UI Text
+            document.getElementById('topic-tag').textContent = formatNumStr(state.topicLabel);
+            document.getElementById('expression-display').textContent = formatNumStr(state.expressionText);
+
+            renderVisualAndHints();
+            generateAndRenderChoices();
+        }
+
+        function renderVisualAndHints() {
+            const visualContent = document.getElementById('visual-content');
+            const visualHint = document.getElementById('visual-hint-text');
+            visualContent.innerHTML = '';
+            visualHint.textContent = '';
+
+            // Case A: Emoji Visuals (Grades 1-2 small numbers)
+            if (state.visualData) {
+                const { type, n1, n2, item } = state.visualData;
+                if (type === 'add') {
+                    const group1 = `<div class="bg-white px-2.5 py-1.5 rounded-xl border border-sky-200">${item.icon.repeat(n1)}</div>`;
+                    const plus = `<span class="font-bold text-orange-500 text-xl">+</span>`;
+                    const group2 = `<div class="bg-white px-2.5 py-1.5 rounded-xl border border-emerald-200">${item.icon.repeat(n2)}</div>`;
+                    visualContent.innerHTML = group1 + plus + group2;
+                    visualHint.textContent = `រាប់ចំនួន${item.name}ទាំងអស់បញ្ចូលគ្នា!`;
+                } else if (type === 'sub') {
+                    let iconsHtml = '<div class="bg-white px-3 py-1.5 rounded-xl border border-orange-200 flex flex-wrap justify-center gap-1">';
+                    for (let i = 0; i < n1; i++) {
+                        if (i >= n1 - n2) {
+                            iconsHtml += `<span class="opacity-30 relative inline-block">${item.icon}<span class="absolute inset-0 flex items-center justify-center text-rose-600 font-bold text-xl">✕</span></span>`;
+                        } else {
+                            iconsHtml += `<span>${item.icon}</span>`;
+                        }
+                    }
+                    iconsHtml += '</div>';
+                    visualContent.innerHTML = iconsHtml;
+                    visualHint.textContent = `មាន${item.name} ${formatNumStr(n1)} ដកចេញ ${formatNumStr(n2)} តើនៅសល់ប៉ុន្មាន?`;
+                } else if (type === 'mul') {
+                    let groupsHtml = '';
+                    for (let g = 0; g < n1; g++) {
+                        groupsHtml += `<div class="bg-white px-2 py-1 rounded-xl border-2 border-blue-200 text-xl sm:text-2xl">${item.icon.repeat(n2)}</div>`;
+                    }
+                    visualContent.innerHTML = groupsHtml;
+                    visualHint.textContent = `មាន ${formatNumStr(n1)} ក្រុម ក្នុង ១ ក្រុមមាន${item.name} ${formatNumStr(n2)}`;
+                } else if (type === 'div') {
+                    const perGroup = n1 / n2;
+                    let groupsHtml = '';
+                    for (let g = 0; g < n2; g++) {
+                        groupsHtml += `<div class="bg-white px-2 py-1 rounded-xl border-2 border-purple-200 text-xl sm:text-2xl">${item.icon.repeat(perGroup)}</div>`;
+                    }
+                    visualContent.innerHTML = groupsHtml;
+                    visualHint.textContent = `ចែក${item.name} ${formatNumStr(n1)} ជា ${formatNumStr(n2)} ក្រុមស្មើៗគ្នា`;
+                }
+            } 
+            // Case B: Step-by-Step Hint Breakdown (Grades 2-6)
+            else if (state.hintSteps && state.hintSteps.length > 0) {
+                let stepsHtml = '<div class="text-left w-full max-w-lg space-y-1.5 text-xs sm:text-sm text-slate-700 bg-white/80 p-3 rounded-xl border border-sky-200">';
+                state.hintSteps.forEach(step => {
+                    stepsHtml += `<div class="flex items-start gap-2"><span class="text-sky-500 font-bold">▸</span><span>${formatNumStr(step)}</span></div>`;
+                });
+                stepsHtml += '</div>';
+                visualContent.innerHTML = stepsHtml;
+            }
+        }
+
+        function generateAndRenderChoices() {
+            const ans = state.correctAnswer;
+            const isDecimal = !Number.isInteger(ans);
+            const choices = new Set([ans]);
+
+            // Generate 3 plausible distractors (preserving decimal precision if needed)
+            let attempts = 0;
+            while (choices.size < 4 && attempts < 50) {
+                attempts++;
+                let fake;
+                if (isDecimal) {
+                    const step = (ans * 10) % 1 === 0 ? 0.1 : 0.01;
+                    const offset = randInt(-9, 9) * step;
+                    fake = roundDec(ans + offset, 2);
+                } else {
+                    const scale = ans > 1000 ? 100 : (ans > 100 ? 10 : 1);
+                    let offset = randInt(-5, 5) * scale;
+                    if (offset === 0) offset = randInt(1, 8) * scale;
+                    fake = ans + offset;
+                }
+                if (fake >= 0 && fake !== ans) {
+                    choices.add(fake);
+                }
+            }
+
+            state.choiceOptions = Array.from(choices).sort(() => Math.random() - 0.5);
+            renderChoiceButtonsFromState();
+        }
+
+        function renderChoiceButtonsFromState() {
+            const container = document.getElementById('choices-container');
+            container.innerHTML = '';
+
+            const btnColors = [
+                'bg-sky-500 hover:bg-sky-600 border-sky-700 btn-blue',
+                'bg-emerald-500 hover:bg-emerald-600 border-emerald-700 btn-green',
+                'bg-amber-500 hover:bg-amber-600 border-amber-700 btn-orange',
+                'bg-purple-500 hover:bg-purple-600 border-purple-700 btn-purple'
+            ];
+
+            state.choiceOptions.forEach((val, idx) => {
+                const btn = document.createElement('button');
+                btn.className = `btn-kid ${btnColors[idx]} text-white text-2xl sm:text-3xl font-bold py-3.5 sm:py-4 rounded-2xl border-4 transition`;
+                btn.textContent = formatNumStr(val);
+                btn.onclick = () => checkAnswer(val, btn);
+                container.appendChild(btn);
+            });
+        }
+
+        // ==========================================
+        // 6. KEYPAD HANDLERS (SUPPORTS DECIMALS)
+        // ==========================================
+        function pressKey(char) {
+            if (state.answeredCorrectly) return;
+            playSound('click');
+
+            // Prevent multiple decimal points
+            if (char === '.' && state.keypadValue.includes('.')) return;
+            if (char === '.' && state.keypadValue === '') {
+                state.keypadValue = '0.';
+            } else if (state.keypadValue.length < 8) {
+                state.keypadValue += char;
+            }
+            document.getElementById('answer-box').textContent = formatNumStr(state.keypadValue);
+        }
+
+        function clearKeypad() {
+            if (state.answeredCorrectly) return;
+            playSound('click');
+            state.keypadValue = '';
+            document.getElementById('answer-box').textContent = '?';
+        }
+
+        function submitKeypadAnswer() {
+            if (state.answeredCorrectly || state.keypadValue === '') return;
+            const userVal = parseFloat(state.keypadValue);
+            if (!isNaN(userVal)) {
+                checkAnswer(roundDec(userVal, 2), null);
+            }
+        }
+
+        // Support Physical Keyboard Typing for Desktop/Laptop Students (Grades 3-6)
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('game-view').classList.contains('hidden')) return;
+            if (state.answeredCorrectly) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    generateQuestion();
+                }
+                return;
+            }
+            if (state.inputMode === 'keypad') {
+                if (e.key >= '0' && e.key <= '9') pressKey(e.key);
+                else if (e.key === '.') pressKey('.');
+                else if (e.key === 'Backspace' || e.key === 'Delete') clearKeypad();
+                else if (e.key === 'Enter') {
+                    e.preventDefault();
+                    submitKeypadAnswer();
+                }
+            }
+        });
+
+        // ==========================================
+        // 7. ANSWER CHECKING & REWARDS
+        // ==========================================
+        function checkAnswer(selectedVal, btnElement) {
+            if (state.answeredCorrectly) return;
+
+            const feedbackEl = document.getElementById('feedback-text');
+            const ansBox = document.getElementById('answer-box');
+
+            // Floating point safe comparison
+            if (Math.abs(selectedVal - state.correctAnswer) < 0.001) {
+                // CORRECT!
+                state.answeredCorrectly = true;
+                state.stars += 1;
+                state.streak += 1;
+                state.roundSolved += 1;
+                saveProgress();
+                updateStatsUI();
+
+                playSound('correct');
+                fireConfetti();
+
+                // Update Answer Box
+                ansBox.textContent = formatNumStr(state.correctAnswer);
+                ansBox.className = "min-w-[80px] sm:min-w-[120px] px-3 py-1 bg-emerald-100 border-4 border-emerald-500 rounded-2xl text-emerald-700 animate-bounce-in";
+
+                // Show Positive Message
+                const msg = positiveMessages[randInt(0, positiveMessages.length - 1)];
+                feedbackEl.textContent = msg;
+                feedbackEl.className = "text-base sm:text-xl font-bold text-emerald-600 animate-bounce-in";
+
+                // Check if new sticker unlocked
+                const unlockedSticker = stickersList.find(s => s.starsReq === state.stars);
+                if (unlockedSticker) {
+                    feedbackEl.textContent = `🎉 ដោះសោរង្វាន់ថ្មី៖ ${unlockedSticker.icon} ${unlockedSticker.name}!`;
+                }
+
+                // Disable choice buttons visually except correct one
+                const allBtns = document.getElementById('choices-container').querySelectorAll('button');
+                allBtns.forEach(b => {
+                    if (b !== btnElement) {
+                        b.classList.add('opacity-40', 'pointer-events-none');
+                    } else {
+                        b.classList.add('ring-4', 'ring-yellow-300', 'scale-105');
+                    }
+                });
+
+                // Show Next Button
+                document.getElementById('next-btn-container').classList.remove('hidden');
+
+            } else {
+                // WRONG ANSWER
+                state.streak = 0;
+                updateStatsUI();
+                playSound('wrong');
+
+                const msg = tryAgainMessages[randInt(0, tryAgainMessages.length - 1)];
+                feedbackEl.textContent = msg;
+                feedbackEl.className = "text-sm sm:text-lg font-bold text-rose-600 animate-shake";
+
+                if (btnElement) {
+                    btnElement.classList.add('animate-shake', 'opacity-50');
+                    setTimeout(() => btnElement.classList.remove('animate-shake'), 400);
+                } else {
+                    ansBox.classList.add('animate-shake');
+                    setTimeout(() => {
+                        ansBox.classList.remove('animate-shake');
+                        state.keypadValue = '';
+                        ansBox.textContent = '?';
+                    }, 500);
+                }
+            }
+        }
+
+        // ==========================================
+        // 8. STICKERS / TROPHY MODAL
+        // ==========================================
+        function openStickersModal() {
+            playSound('click');
+            const grid = document.getElementById('stickers-grid');
+            grid.innerHTML = '';
+
+            stickersList.forEach(sticker => {
+                const isUnlocked = state.stars >= sticker.starsReq;
+                const card = document.createElement('div');
+                card.className = isUnlocked
+                    ? "bg-gradient-to-b from-yellow-50 to-amber-100 border-2 border-amber-400 rounded-2xl p-3 text-center shadow-xs"
+                    : "bg-slate-100 border-2 border-slate-200 rounded-2xl p-3 text-center opacity-60";
+
+                card.innerHTML = `
+                    <div class="text-3xl sm:text-4xl mb-1 ${isUnlocked ? 'animate-float' : 'grayscale'}">${isUnlocked ? sticker.icon : '🔒'}</div>
+                    <div class="font-bold text-xs sm:text-sm text-slate-800">${sticker.name}</div>
+                    <div class="text-xs mt-1 font-semibold ${isUnlocked ? 'text-emerald-600' : 'text-slate-500'}">
+                        ${isUnlocked ? 'ទទួលបានហើយ ✓' : `ត្រូវការ ${formatNumStr(sticker.starsReq)} ⭐`}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            document.getElementById('stickers-modal').classList.remove('hidden');
+        }
+
+        function closeStickersModal() {
+            playSound('click');
+            document.getElementById('stickers-modal').classList.add('hidden');
+        }
+
+        // ==========================================
+        // 9. CONFETTI CELEBRATION ANIMATION
+        // ==========================================
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function fireConfetti() {
+            const colors = ['#f43f5e', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899'];
+            for (let i = 0; i < 65; i++) {
+                particles.push({
+                    x: canvas.width / 2,
+                    y: canvas.height / 2 + 50,
+                    vx: (Math.random() - 0.5) * 16,
+                    vy: (Math.random() - 1) * 16 - 4,
+                    size: Math.random() * 8 + 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rotation: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 10,
+                    life: 100
+                });
+            }
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.45; // Gravity
+                p.rotation += p.rotSpeed;
+                p.life--;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                ctx.restore();
+
+                if (p.life <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+            requestAnimationFrame(animateConfetti);
+        }
+
+        // Initialize on Load
+        window.onload = function() {
+            loadProgress();
+            animateConfetti();
+        };
+    </script>
+</body>
+</html>
